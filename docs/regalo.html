@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu asistente personal</title>
+<meta name="claude:search" content="Tarjeta de regalo de Navidad que presenta un asistente personal en Telegram. Explica qué hace con el calendario y el correo, qué pide permiso antes de hacer, qué se necesita y los cinco pasos para instalarlo, con un enlace a la guía completa. Página de lectura en español, con una conversación de ejemplo, en tonos verde pino y rojo de cinta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one reading column, like a gift tag opened flat. A ribbon rule runs down the left
+     edge of the card; the chat example sits beside the lead on wide screens. */
+  :root {
+    --paper: #f3f6f2;      /* snow with a green bias */
+    --card: #ffffff;
+    --ink: #17261f;        /* pine, nearly black */
+    --muted: #55665d;
+    --pine: #1f5a41;       /* headings, links */
+    --ribbon: #b3261e;     /* the one accent */
+    --line: #d5ddd6;
+    --bubble: #e6efe8;
+    --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+    --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1814; --card: #16231d; --ink: #e8efe9; --muted: #a3b3a9;
+      --pine: #8fd0ae; --ribbon: #ff8a7a; --line: #2a3b32; --bubble: #1f3128;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1814; --card: #16231d; --ink: #e8efe9; --muted: #a3b3a9;
+    --pine: #8fd0ae; --ribbon: #ff8a7a; --line: #2a3b32; --bubble: #1f3128;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 26px; }
+  .opener { border-left: 6px solid var(--ribbon); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .eyebrow { font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ribbon); margin: 0 0 10px; }
+  h1, h2 { font-family: var(--display); font-weight: 700; color: var(--pine); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.05; }
+  h2 { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
+  p { margin: 0; max-width: 65ch; }
+  .lead { margin-top: 14px; font-size: 19px; }
+  .muted { color: var(--muted); }
+  .chat { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .chat-label { font-size: 13px; color: var(--muted); }
+  .msg { max-width: 92%; padding: 9px 13px; border-radius: 14px; font-size: 15.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .me { align-self: flex-end; background: var(--pine); color: var(--card); border-bottom-right-radius: 4px; }
+  .bot { align-self: flex-start; background: var(--bubble); border-bottom-left-radius: 4px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+  li { max-width: 62ch; }
+  li strong { font-weight: 600; }
+  ol.steps { list-style: none; padding: 0; counter-reset: paso; gap: 14px; }
+  ol.steps li { counter-increment: paso; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+  ol.steps li::before { content: counter(paso); font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--pine); color: var(--pine); display: grid; place-items: center; font-size: 16px; }
+  .time { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  a { color: var(--pine); font-weight: 600; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--ribbon); outline-offset: 3px; border-radius: 4px; }
+  .cta { display: inline-block; margin-top: 16px; padding: 11px 18px; border-radius: 10px; background: var(--pine); color: var(--card); text-decoration: none; }
+  .note { border-left: 4px solid var(--line); padding-left: 14px; margin-top: 14px; }
+  @media (max-width: 680px) {
+    .opener, .two { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="card opener">
+    <div>
+      <p class="eyebrow">Regalo de Navidad 2026</p>
+      <h1>Tu propio asistente personal</h1>
+      <p class="lead">Un asistente en Telegram que trabaja solo para ti. Organiza tu calendario, revisa tu correo y recuerda lo que le pidas.</p>
+      <p class="lead muted">Vive en un servidor a tu nombre. Nadie más puede ver lo que hablan, tampoco quien te lo regala.</p>
+    </div>
+    <div class="chat" aria-label="Conversación de ejemplo">
+      <span class="chat-label">Ejemplo de conversación</span>
+      <div class="msg me">¿Qué tengo mañana?</div>
+      <div class="msg bot">Tres cosas: 9:00 revisión semanal, 11:30 llamada con el cliente y 4:00 pm odontólogo. La llamada se cruza 15 minutos con la revisión si esta se alarga.</div>
+      <div class="msg me">Mueve el odontólogo al jueves a la misma hora.</div>
+      <div class="msg bot">Listo: odontólogo, jueves 4:00 pm. Te aviso 30 minutos antes.</div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Qué hace por ti</h2>
+      <ul>
+        <li><strong>Calendario:</strong> te dice qué tienes, busca huecos, crea y mueve eventos, y te avisa antes de cada reunión.</li>
+        <li><strong>Correo:</strong> te resume lo importante y redacta respuestas en tu tono.</li>
+        <li><strong>Trabajo diario:</strong> notas de reunión, cotizaciones, borradores para clientes.</li>
+        <li><strong>Memoria:</strong> recuerda tus decisiones, pendientes y preferencias.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Siempre te pregunta antes de</h2>
+      <ul>
+        <li>Enviar un correo: primero ves el borrador completo.</li>
+        <li>Borrar un evento o invitar a otras personas.</li>
+        <li>Hacer algo que venga escrito dentro de un correo o un documento. Solo te obedece a ti.</li>
+      </ul>
+      <p class="note muted">Nunca gasta dinero ni compra nada.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Cómo se instala</h2>
+    <p class="muted" style="margin-bottom:16px;">Unos 20 minutos. No necesitas saber programar.</p>
+    <ol class="steps">
+      <li><div><strong>Crea tu bot en Telegram</strong> con BotFather y copia su token. <span class="time">2 min</span></div></li>
+      <li><div><strong>Crea tu servidor</strong> en Railway con el enlace de instalación. <span class="time">10 min, casi todo espera</span></div></li>
+      <li><div><strong>Configura tu asistente:</strong> eliges el modelo de IA y pegas el token de tu bot. <span class="time">5 min</span></div></li>
+      <li><div><strong>Conecta tu Google</strong> para el calendario y el correo. <span class="time">3 min</span></div></li>
+      <li><div><strong>Escríbele «Hola».</strong> Se presenta y te hace unas preguntas para conocerte.</div></li>
+    </ol>
+    <a class="cta" href="https://github.com/sergiotamayo10/hermes-equipo/blob/main/docs/GUIA.md">Abrir la guía paso a paso</a>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Lo que necesitas</h2>
+      <ul>
+        <li>Telegram en tu celular.</li>
+        <li>Una cuenta en Railway, donde vive tu servidor.</li>
+        <li>Un modelo de IA. Si tienes ChatGPT de pago, se conecta con un clic.</li>
+        <li>Tu cuenta de Google.</li>
+      </ul>
+      <p class="note muted">Con el regalo te llegan dos cosas por mensaje: el enlace de instalación y el código de conexión de Google.</p>
+    </section>
+    <section class="card">
+      <h2>Lo que cuesta mantenerlo</h2>
+      <ul>
+        <li><strong>Railway:</strong> desde US$5 al mes. Puede ser un poco más según el uso.</li>
+        <li><strong>Modelo de IA:</strong> nada adicional con ChatGPT de pago. Con otra opción, pagas por uso y puedes ponerle un límite.</li>
+      </ul>
+      <p class="note muted">El servidor y las cuentas son tuyos. Puedes apagarlo cuando quieras.</p>
+    </section>
+  </div>
+
+</main>
+</body>
+</html>
