@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  /* Layout: one reading column, like a gift tag opened flat. A ribbon rule runs down the left
-     edge of the card; the chat example sits beside the lead on wide screens. */
+  /* Layout: one reading column of cards. The opener pairs the lead with a chat example on
+     wide screens; the ribbon red appears once, on the gift tag above the title. */
   :root {
     --paper: #f3f6f2;      /* snow with a green bias */
     --card: #ffffff;
@@ -40,8 +40,8 @@
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
   main { max-width: 860px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 26px; }
-  .opener { border-left: 6px solid var(--ribbon); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; }
-  .eyebrow { font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ribbon); margin: 0 0 10px; }
+  .opener { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .eyebrow { display: inline-block; font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--card); background: var(--ribbon); border-radius: 999px; padding: 4px 12px; margin: 0 0 14px; }
   h1, h2 { font-family: var(--display); font-weight: 700; color: var(--pine); text-wrap: balance; margin: 0; }
   h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.05; }
   h2 { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
@@ -64,7 +64,7 @@
   a { color: var(--pine); font-weight: 600; text-underline-offset: 3px; }
   a:focus-visible { outline: 3px solid var(--ribbon); outline-offset: 3px; border-radius: 4px; }
   .cta { display: inline-block; margin-top: 16px; padding: 11px 18px; border-radius: 10px; background: var(--pine); color: var(--card); text-decoration: none; }
-  .note { border-left: 4px solid var(--line); padding-left: 14px; margin-top: 14px; }
+  .note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 16px; font-size: 15.5px; }
   @media (max-width: 680px) {
     .opener, .two { grid-template-columns: minmax(0, 1fr); }
     .card { padding: 22px 18px; }
