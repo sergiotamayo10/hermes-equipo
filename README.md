@@ -1,8 +1,19 @@
 # Hermes para el equipo
 
-Un asistente personal en Telegram, uno por persona. Cada quien lo instala en su propia cuenta de Railway, con su propio modelo de IA, y conecta su propio Google. Nadie más ve sus conversaciones, su correo ni su calendario.
+Un asistente personal en Telegram, uno por persona. Cada quien tiene su propio servidor, usa su propio modelo de IA y conecta su propio Google. Los compañeros no ven los datos de los demás; quien administra la cuenta de Railway sí tiene acceso técnico a ellos.
 
-**Para instalarlo, sigue la guía: [docs/GUIA.md](docs/GUIA.md).** Toma unos 20 minutos y no hace falta programar.
+**Para configurarlo, sigue la guía: [docs/GUIA.md](docs/GUIA.md).** Toma unos 10 minutos y no hace falta programar.
+
+## Para quien administra
+
+Cada servidor es un proyecto aparte en Railway:
+
+```bash
+scripts/alta.sh ana "Nombre del workspace" google-client.json   # crear
+scripts/alta.sh --actualizar ana                                 # actualizar
+```
+
+El script despliega la copia local del último commit, así que no necesita que Railway tenga acceso a GitHub. La contraseña de cada persona queda en la variable `ADMIN_PASSWORD` de su servicio.
 
 ## Qué incluye
 
@@ -16,7 +27,7 @@ Las herramientas de Google corren en el servidor de cada persona. Los permisos s
 
 ## Cómo está hecho
 
-Es una plantilla de Railway para [Hermes Agent](https://github.com/NousResearch/hermes-agent), de Nous Research. Un solo contenedor sirve la página de configuración (`/setup`) y supervisa al agente.
+Parte de una plantilla de Railway para [Hermes Agent](https://github.com/NousResearch/hermes-agent), de Nous Research. Un solo contenedor sirve la página de configuración (`/setup`) y supervisa al agente.
 
 | Carpeta | Contenido |
 |---|---|
@@ -26,6 +37,7 @@ Es una plantilla de Railway para [Hermes Agent](https://github.com/NousResearch/
 | `seed/` | Personalidad (`SOUL.md`), memoria inicial y habilidades que se copian al primer arranque |
 | `patches/` | Correcciones propias sobre Hermes |
 | `tests/` | Pruebas |
+| `scripts/alta.sh` | Crear o actualizar el servidor de una persona |
 | `docs/` | Guía de instalación, referencia técnica y endurecimiento |
 
 Más detalle, en inglés: [docs/REFERENCIA-TECNICA.md](docs/REFERENCIA-TECNICA.md) y [docs/OPERATOR_SETUP.md](docs/OPERATOR_SETUP.md).

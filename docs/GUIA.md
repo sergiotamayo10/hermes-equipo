@@ -1,8 +1,8 @@
 # Tu asistente personal: guía de instalación
 
-Tu asistente es un bot de Telegram que trabaja solo para ti. Vive en un servidor a tu nombre, así que tus conversaciones, tu correo y tu calendario no pasan por nadie más: ni por quien te lo regaló, ni por tus compañeros.
+Tu asistente es un bot de Telegram que trabaja solo para ti. Tiene su propio servidor, separado del de tus compañeros. Ese servidor ya está creado y lo paga el equipo; tú solo lo configuras.
 
-Instalarlo toma unos 20 minutos y no necesitas saber programar.
+Configurarlo toma unos 10 minutos y no necesitas saber programar. Antes de empezar, lee [Tu privacidad](#tu-privacidad).
 
 ## Qué puede hacer
 
@@ -20,12 +20,13 @@ Instalarlo toma unos 20 minutos y no necesitas saber programar.
 
 ## Antes de empezar
 
-Necesitas cuatro cosas:
+Necesitas tres cosas:
 
 1. **Telegram** en tu celular.
-2. **Una cuenta en Railway** ([railway.com](https://railway.com)), que es donde vive el servidor. El plan Hobby cuesta desde US$5 al mes; el plan gratuito no sirve porque apaga el servidor cuando no se usa.
-3. **Un modelo de IA**, que es el «cerebro». La opción más fácil es tu cuenta de ChatGPT de pago: se conecta con un clic, sin claves. Si no tienes, sirve una clave de OpenRouter, Google (Gemini) u otro proveedor.
-4. **Tu cuenta de Google** y el **código de conexión de Google** que te enviaron junto con el regalo (un texto que empieza por `{"installed":`).
+2. **Un modelo de IA**, que es el «cerebro». La opción más fácil es tu cuenta de ChatGPT de pago: se conecta con un clic, sin claves. Si no tienes, sirve una clave de OpenRouter, Google (Gemini) u otro proveedor.
+3. **Tu cuenta de Google.**
+
+Además, quien te regaló el asistente te envía por mensaje la **dirección** de tu servidor y tu **contraseña**.
 
 ## Paso 1. Crea tu bot en Telegram (2 minutos)
 
@@ -35,32 +36,26 @@ Necesitas cuatro cosas:
 4. BotFather te da un **token**: un texto largo con números y letras. Cópialo y guárdalo.
 5. Busca **@userinfobot**, ábrelo y escribe cualquier cosa. Te responde con tu **Id**, que es un número. Cópialo también.
 
-## Paso 2. Crea tu servidor en Railway (10 minutos, casi todo es espera)
+## Paso 2. Entra a tu servidor
 
-1. Abre el enlace de instalación que te enviaron con el regalo.
-2. Entra a tu cuenta de Railway y pulsa **Deploy**.
-3. Espera a que termine. La primera vez tarda entre 8 y 12 minutos.
-4. Cuando termine, abre el servicio y busca dos cosas:
-   - la **dirección pública** de tu servidor (termina en `.up.railway.app`);
-   - en la pestaña **Variables**, el valor de `ADMIN_PASSWORD`. Es tu contraseña. Guárdala en un lugar seguro.
+Abre la dirección que te enviaron. Usuario: `admin`. Contraseña: la que te enviaron.
 
 ## Paso 3. Configura tu asistente (5 minutos)
 
-1. Abre la dirección de tu servidor en el navegador. Usuario: `admin`. Contraseña: la de `ADMIN_PASSWORD`.
-2. En **LLM Provider**, elige tu modelo:
+1. En **LLM Provider**, elige tu modelo:
    - con ChatGPT: elige **ChatGPT (OAuth)**, pulsa **Connect ChatGPT**, sigue el enlace, escribe el código que te muestra y vuelve. Elige un modelo y pulsa **Confirm model**;
    - con una clave: elige el proveedor, pega la clave y escribe el nombre del modelo.
-3. En **Messaging Channels**, activa **Telegram**:
+2. En **Messaging Channels**, activa **Telegram**:
    - **Bot Token:** el token de BotFather;
    - **Allowed User IDs:** tu Id. Así el bot solo te responde a ti.
-4. Deja **Allow all users** apagado.
-5. Pulsa **Save & Start**.
+3. Deja **Allow all users** apagado.
+4. Pulsa **Save & Start**.
 
 ## Paso 4. Conecta Google (3 minutos)
 
 En la misma página, baja hasta **Google: calendario y correo**.
 
-1. Pega el **código de conexión de Google** completo.
+1. Si la tarjeta pide un **código de conexión de Google**, pídeselo a quien te regaló el asistente y pégalo completo. Normalmente no lo pide.
 2. Escribe un nombre para la cuenta, por ejemplo `personal` o `trabajo`.
 3. Pulsa **Conectar con Google** y luego **Abrir Google**. Elige tu cuenta.
 4. Google muestra el aviso **«Google no ha verificado esta aplicación»**. Es normal: es una aplicación privada del equipo. Toca **Configuración avanzada** y luego **Ir a la aplicación**.
@@ -82,15 +77,16 @@ Después, prueba:
 
 ## Tu privacidad
 
-- Todo se guarda en **tu** servidor de Railway: conversaciones, memoria y los permisos de Google.
-- Quien te regaló el asistente no tiene tu contraseña ni acceso a tu servidor, y el código de conexión de Google no le da acceso a tu correo ni a tu calendario.
-- Lo que escribes sí lo procesa el proveedor del modelo de IA que elegiste, para poder responderte. Revisa sus condiciones si manejas información delicada.
-- La página de configuración controla todo tu asistente. No compartas la contraseña.
+- Tu servidor es independiente: tus compañeros no pueden ver tus conversaciones, tu correo ni tu calendario.
+- **Quien administra la cuenta de Railway del equipo (quien te lo regaló) sí podría verlos.** Tiene acceso técnico a tu servidor, donde están tus conversaciones, la memoria del asistente y los permisos de tu Google. Tenlo presente antes de conectar una cuenta personal o de contarle algo delicado.
+- Puedes quitar el acceso a tu Google cuando quieras, en [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+- Lo que escribes también lo procesa el proveedor del modelo de IA que elegiste, para poder responderte.
+- La página de configuración controla todo tu asistente. No compartas tu contraseña.
 
 ## Cuánto cuesta
 
-- **Railway:** desde US$5 al mes. Puede ser un poco más según el uso.
-- **Modelo de IA:** con ChatGPT de pago, nada adicional. Con una clave, pagas por uso; ponle un límite mensual en la página de tu proveedor.
+- **Servidor (Railway):** lo paga el equipo.
+- **Modelo de IA:** corre por tu cuenta. Con ChatGPT de pago no hay costo adicional. Con una clave pagas por uso; ponle un límite mensual en la página de tu proveedor.
 
 ## Si algo falla
 
@@ -101,12 +97,12 @@ Después, prueba:
 | «No hay ninguna cuenta de Google» | Repite el paso 4. |
 | El calendario o el correo dejaron de funcionar | En la tarjeta de Google, pulsa **Desconectar** y conéctala de nuevo. |
 | A la cuenta le «falta» un permiso | Conéctala otra vez con el mismo nombre y marca todas las casillas. |
-| Olvidaste la contraseña | Está en Railway, pestaña **Variables**, en `ADMIN_PASSWORD`. |
+| Olvidaste la contraseña | Pídesela a quien te regaló el asistente. |
 
 ## Cuidados
 
 - **Copia de seguridad:** en la página de configuración, pestaña **Backup & Restore**, puedes descargar una copia. Hazlo antes de actualizar.
-- **Actualizaciones:** cuando haya mejoras, Railway te avisa en tu servicio. Tú decides cuándo aplicarlas.
+- **Actualizaciones:** las aplica quien administra los servidores. Tu configuración y tu memoria se conservan.
 - **Para quitarle el permiso a Google:** desconecta la cuenta en la tarjeta de Google y, además, quita la aplicación en [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
 ## Para ir más lejos (opcional)
