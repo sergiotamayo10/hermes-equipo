@@ -30,8 +30,12 @@ export_code() {
 }
 
 # Never act on another project: the CLI falls back to a parent folder's link.
+# Read the whole status before matching: "railway status | grep -q" closes the pipe early, the CLI
+# aborts, and pipefail then reports a good link as missing.
 require_link() {
-  railway status 2>/dev/null | grep -Eq "Project: +$project\$" || die "$dir is not linked to $project"
+  local status
+  status=$(railway status 2>/dev/null) || die "railway status failed in $dir"
+  grep -Eq "Project: +$project\$" <<< "$status" || die "$dir is not linked to $project"
 }
 
 deploy() {
