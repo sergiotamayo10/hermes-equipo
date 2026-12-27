@@ -28,6 +28,8 @@ Necesitas tres cosas:
 
 Además, quien te regaló el asistente te envía por mensaje la **dirección** de tu servidor y tu **contraseña**.
 
+**Haz la configuración en un computador.** En el celular es difícil copiar y pegar lo que se pide. La página de configuración está casi toda en inglés (solo la parte de Google está en español), así que aquí los botones aparecen con su nombre en inglés.
+
 ## Paso 1. Crea tu bot en Telegram (2 minutos)
 
 1. En Telegram, busca **@BotFather** y ábrelo.
@@ -38,7 +40,9 @@ Además, quien te regaló el asistente te envía por mensaje la **dirección** d
 
 ## Paso 2. Entra a tu servidor
 
-Abre la dirección que te enviaron. Usuario: `admin`. Contraseña: la que te enviaron.
+Abre la dirección que te enviaron; termina en `/setup`. Usuario: `admin`. Contraseña: la que te enviaron.
+
+Guarda esa dirección **con el `/setup` al final**. Es tu **página de configuración**. Sin el `/setup`, cuando el asistente ya está configurado, se abre el panel avanzado de Hermes y no esa página.
 
 ## Paso 3. Configura tu asistente (5 minutos)
 
@@ -62,7 +66,7 @@ En la misma página, baja hasta **Google: calendario y correo**.
 5. **Marca todas las casillas** de permisos y continúa.
 6. Se abre una página que **no carga** («No se puede acceder a este sitio»). Eso es lo esperado. Copia **toda la dirección** de esa página (empieza por `http://localhost:8765/`), vuelve a la página de configuración, pégala y pulsa **Terminar conexión**.
 
-Debe aparecer tu correo con el texto «Puede: calendario, leer correo, enviar correo». Si quieres conectar otra cuenta, repite estos pasos con otro nombre.
+Debe aparecer tu correo con el texto «Puede: calendario, leer correo, enviar correo». Al conectar la primera cuenta el asistente se reinicia: espera un minuto antes del paso 5. Si quieres conectar otra cuenta, repite estos pasos con otro nombre.
 
 ## Paso 5. Saluda a tu asistente
 
@@ -92,7 +96,7 @@ Después, prueba:
 
 | Qué pasa | Qué hacer |
 |---|---|
-| El bot no responde | En la página de configuración, abre **Status**: debe decir que está corriendo. Si no, pulsa **Restart**. Revisa **Logs** si sigue igual. |
+| El bot no responde | En la página de configuración, abre **Status**: debe decir **running**. Si no, pulsa **Restart**. Revisa **Logs** si sigue igual. |
 | El bot responde a otra persona, o a nadie | Revisa que **Allowed User IDs** tenga tu Id y nada más. |
 | «No hay ninguna cuenta de Google» | Repite el paso 4. |
 | El calendario o el correo dejaron de funcionar | En la tarjeta de Google, pulsa **Desconectar** y conéctala de nuevo. |
